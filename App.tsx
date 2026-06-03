@@ -9,14 +9,8 @@ import { ThemeProvider } from '@/contexts/ThemeContext';
 import { RouteGuard } from '@/components/common/RouteGuard';
 
 const App: React.FC = () => {
-  // import.meta.env.BASE_URL is injected by Vite from the `base` config option.
-  // • Local / Netlify / Vercel: BASE_URL = "/"  → basename = "/"  (no change)
-  // • GitHub Pages project site (VITE_BASE_PATH=/repo-name): BASE_URL = "/repo-name/"
-  //   → basename = "/repo-name" so React Router matches routes relative to the sub-path.
-  const basename = (import.meta.env.BASE_URL ?? '/').replace(/\/$/, '') || '/';
-
   return (
-    <Router basename={basename}>
+    <Router>
       <ThemeProvider>
         <AuthProvider>
           <RouteGuard>
